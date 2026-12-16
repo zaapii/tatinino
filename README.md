@@ -27,7 +27,7 @@ El repositorio incluye `netlify.toml` con:
 
 - comando de build: `npm run generate`
 - directorio de publicación: `.output/public`
-- redirección de `/` a `/mapa`
+- portada en `/` con accesos a `/mapa` y `/presupuesto`
 - fallback para navegación del lado del cliente
 
 Configurar en Netlify, dentro de **Site configuration → Environment variables**:

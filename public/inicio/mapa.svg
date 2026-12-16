@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300">
+  <defs>
+    <pattern id="blocks" width="34" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+      <rect width="34" height="46" fill="#cddad8"/>
+      <path d="M0 0H34V46H0ZM0 23H34" fill="none" stroke="#f6f7ef" stroke-width="3"/>
+    </pattern>
+    <path id="bank" d="M-20-20H305C255 35 140 35 161 112S120 190 87 215 69 297 8 332H-20Z"/>
+    <path id="islands" d="M415-20C365 46 212 84 245 140S397 99 437 58 551 24 563-20ZM641 22C567 29 494 72 461 120S348 177 315 237 326 309 277 330H640ZM135 328C206 267 150 227 233 201S293 187 260 226 254 286 212 327Z"/>
+    <pattern id="grid" width="75" height="75" patternUnits="userSpaceOnUse">
+      <path d="M0 75V0H75" stroke="white" opacity=".24" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="300" fill="#164568"/>
+  <g stroke-linejoin="round">
+    <use href="#bank" stroke="#256d91" stroke-width="74"/>
+    <use href="#bank" stroke="#549cad" stroke-width="38"/>
+    <use href="#bank" stroke="#96c5c1" stroke-width="15" fill="url(#blocks)"/>
+    <use href="#islands" stroke="#286b85" stroke-width="42"/>
+    <use href="#islands" stroke="#6eafb0" stroke-width="16" fill="#aac7b4"/>
+  </g>
+  <path fill="#639789" d="M285 127C268 97 389 62 413 16L490 0C407 51 405 84 357 100S297 138 285 127M325 304C347 174 405 226 483 137S542 76 614 54V107C490 127 533 197 421 218S409 272 376 310ZM438 318C454 241 497 272 540 218S601 168 628 181V320Z"/>
+  <path fill="none" stroke="#256783" stroke-linecap="round" d="M612 126C479 133 543 201 421 231S395 275 384 314M612 144C514 136 581 198 492 220S491 257 416 267M549 179Q523 181 517 210" stroke-width="8"/>
+  <path fill="none" stroke="#a6dbdf" opacity=".7" stroke-width="2" d="M360-6C312 42 191 58 207 132S131 161 113 245M92 302C147 250 92 201 168 183M612 0C429 25 492 94 350 144S326 195 289 225M275 259Q268 299 241 315"/>
+  <rect width="600" height="300" fill="url(#grid)"/>
+</svg>

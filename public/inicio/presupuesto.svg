@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300">
+  <defs>
+    <g id="column">
+      <path fill="#ffebbe" d="M-16 0h32v9H11v75h5v9h-32v-9h5V9h-5z"/>
+      <path stroke="#ffa665" stroke-width="4" d="M6 9v75"/>
+    </g>
+    <g id="coin">
+      <ellipse rx="48" ry="15" cy="6" fill="#bb4833"/>
+      <path fill="#ffa62f" d="M-48 0h96v8c0 17-96 17-96 0z"/>
+      <ellipse rx="48" ry="13" fill="#ffe67f"/>
+      <ellipse rx="36" ry="8" fill="#ffc345"/>
+    </g>
+    <g id="stack"><use href="#coin"/><use href="#coin" y="-15"/><use href="#coin" y="-30"/></g>
+  </defs>
+  <rect width="600" height="300" fill="#ffd2a3"/>
+  <circle cx="209" cy="139" r="92" fill="#ffebaf"/>
+  <path fill="#ffab77" d="M0 240V130h36v35h33v-60h39v76h27v-32h55v74h216V125h46v48h34v-56h24V87h42v70h48v110z"/>
+  <path fill="#f58059" d="M0 179q130-23 312 22t288-38v137H0"/>
+  <path fill="#cf5042" d="M0 236q135-43 284 3t316-25v86H0"/>
+  <path fill="#a33e3b" d="M175 115h250v117H175z"/>
+  <path fill="#ffefc7" d="M150 117v-13l150-68 150 68v13z"/>
+  <path fill="#eb6947" d="M181 102l119-54 119 54z"/>
+  <circle cx="300" cy="80" r="14" fill="#ffe6a3"/>
+  <path stroke="#ffad59" stroke-width="10" d="M164 122h272M164 226h272M148 246h304"/>
+  <use href="#column" x="195" y="128"/><use href="#column" x="247" y="128"/><use href="#column" x="300" y="128"/><use href="#column" x="353" y="128"/><use href="#column" x="405" y="128"/>
+  <path stroke="#ffebbe" stroke-width="10" d="M156 236h288M140 256h320"/>
+  <ellipse cx="304" cy="268" rx="242" ry="12" fill="#a33e3b"/>
+  <use href="#stack" x="139" y="248"/><use href="#stack" x="139" y="203"/><use href="#stack" x="493" y="246"/>
+  <g transform="translate(431 219) rotate(12)">
+    <circle r="56" fill="#ae4236"/><circle cx="-6" r="56" fill="#ffdf69"/>
+    <circle cx="-6" r="45" fill="#ffb32d" stroke="#ed8a24" stroke-width="3"/>
+    <path d="M10-19C-27-42-40-3-6 0S12 42-24 21M-6-33v66" fill="none" stroke="#a33e3b" stroke-width="8"/>
+  </g>
+  <path fill="#fff7d6" d="M105 67l5 19 15 5-15 5-5 19-5-19-15-5 15-5zm367-26 5 18 15 5-15 5-5 18-5-18-15-5 15-5z"/>
+</svg>
