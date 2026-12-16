@@ -12,11 +12,13 @@ useSeoMeta({
 const projects = [
   {
     path: '/mapa',
+    image: '/figma/header-map.png',
     title: 'Mapa del Agua',
     description: 'Consultá los niveles de los ríos y el riesgo hídrico de tu barrio.',
   },
   {
     path: '/presupuesto',
+    image: '/inicio/presupuesto.webp',
     title: 'Presupuesto Abierto',
     description: 'Descubrí de dónde vienen y en qué se gastan los recursos de la ciudad.',
   },
@@ -30,10 +32,12 @@ const projects = [
       <span><MapPin :size="18" aria-hidden="true" />Santa Fe, Argentina</span>
     </header>
     <main>
-      <h1>Conocé nuestras <span>iniciativas<svg aria-hidden="true" viewBox="0 0 300 20"><path d="M3 16Q100 -7 294 9Q305 13 294 14Q153 8 6 20Z" fill="#ff825c"/></svg></span></h1>
+      <h1>Conocé nuestras <span>iniciativas<svg aria-hidden="true" viewBox="0 0 300 20"><path d="M3 16Q100 -7 294 9Q305 13 294 14Q153 8 6 20Z" fill="#2475c9"/></svg></span></h1>
       <nav aria-label="Herramientas de la ciudad">
         <NuxtLink v-for="project in projects" :key="project.path" :to="project.path">
-          <img :src="`/inicio${project.path}.svg`" alt="" width="600" height="300">
+          <div class="cover">
+            <img :src="project.image" alt="" :class="{ signs: project.path === '/presupuesto' }">
+          </div>
           <div class="copy">
             <h2>{{ project.title }}</h2>
             <p>{{ project.description }}</p>
@@ -55,7 +59,10 @@ h1 span { position: relative; white-space: nowrap; }
 h1 svg { position: absolute; width: 100%; bottom: -5%; left: 0; }
 nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); }
 a { display: block; background: white; border-radius: 26px; overflow: hidden; box-shadow: 0 8px 26px #192e510c, 0 0 0 1px #192e5110; }
-a img { width: 100%; }
+.cover { aspect-ratio: 1.75; overflow: hidden; }
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+/* El cartel ocupa el sector izquierdo del banner original. */
+.cover .signs { width: 161%; max-width: none; margin-left: -3%; object-position: center 30%; }
 .copy { position: relative; padding: 26px 30px 32px; }
 h2 { font-size: clamp(23px, 2.55vw, 34px); line-height: 1.2; font-weight: 700; letter-spacing: -.05em; padding-right: 52px; }
 p { margin-top: 10px; max-width: 39ch; font-size: 16px; line-height: 1.48; color: #495872; }
@@ -79,7 +86,6 @@ a:focus-visible { outline: 3px solid #116baf; outline-offset: 5px; }
   h1 { margin: 28px 0 32px; font-size: min(10vw, 48px); text-wrap: balance; }
   nav { grid-template-columns: 1fr; max-width: 480px; margin: auto; }
   a { border-radius: 18px; }
-  a img { aspect-ratio: 2.25; object-fit: cover; }
   p { margin-top: 8px; }
 }
 </style>
