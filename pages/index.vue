@@ -4,9 +4,9 @@ import { ArrowUpRight, MapPin } from 'lucide-vue-next'
 definePageMeta({ layout: false })
 
 useSeoMeta({
-  title: 'Conocé nuestras iniciativas',
+  title: 'Mapa del Agua y Presupuesto Abierto',
   description: 'Consultá el riesgo hídrico de tu barrio y explorá cómo se distribuye el presupuesto de la ciudad de Santa Fe.',
-  ogTitle: 'Conocé nuestras iniciativas | Tati Restagno',
+  ogTitle: 'Mapa del Agua y Presupuesto Abierto | Tati Restagno',
 })
 
 const projects = [
@@ -32,7 +32,6 @@ const projects = [
       <span><MapPin :size="18" aria-hidden="true" />Santa Fe, Argentina</span>
     </header>
     <main>
-      <h1>Conocé nuestras <span>iniciativas<svg aria-hidden="true" viewBox="0 0 300 20"><path d="M3 16Q100 -7 294 9Q305 13 294 14Q153 8 6 20Z" fill="#2475c9"/></svg></span></h1>
       <nav aria-label="Herramientas de la ciudad">
         <NuxtLink v-for="project in projects" :key="project.path" :to="project.path">
           <div class="cover">
@@ -54,9 +53,7 @@ const projects = [
 header, main { max-width: 1120px; margin: auto; }
 header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; border-bottom: 1px solid #192e5126; }
 header span { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; }
-h1 { margin: clamp(36px, 6vh, 80px) 0; text-align: center; font-size: clamp(38px, 6vw, 80px); line-height: 1.12; font-weight: 700; letter-spacing: -.065em; }
-h1 span { position: relative; white-space: nowrap; }
-h1 svg { position: absolute; width: 100%; bottom: -5%; left: 0; }
+main { padding-top: clamp(24px, 5vw, 64px); }
 nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); }
 a { display: block; background: white; border-radius: 26px; overflow: hidden; box-shadow: 0 8px 26px #192e510c, 0 0 0 1px #192e5110; }
 .cover { aspect-ratio: 1.75; overflow: hidden; }
@@ -83,7 +80,6 @@ a:focus-visible { outline: 3px solid #116baf; outline-offset: 5px; }
   header { padding: 14px 0; }
   header img { width: 82px; }
   header span { font-size: 12px; }
-  h1 { margin: 28px 0 32px; font-size: min(10vw, 48px); text-wrap: balance; }
   nav { grid-template-columns: 1fr; max-width: 480px; margin: auto; }
   a { border-radius: 18px; }
   p { margin-top: 8px; }
