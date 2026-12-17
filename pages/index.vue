@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowUpRight, MapPin } from 'lucide-vue-next'
+import { ArrowRight, MapPin, Waves, Landmark } from 'lucide-vue-next'
 
 definePageMeta({ layout: false })
 
@@ -12,12 +12,14 @@ useSeoMeta({
 const projects = [
   {
     path: '/mapa',
+    icon: Waves, category: 'Riesgo hídrico', action: 'Explorar el mapa',
     image: '/figma/header-map.png',
     title: 'Mapa del Agua',
     description: 'Consultá los niveles de los ríos y el riesgo hídrico de tu barrio.',
   },
   {
     path: '/presupuesto',
+    icon: Landmark, category: 'Finanzas públicas', action: 'Ver presupuesto',
     image: '/inicio/presupuesto.webp',
     title: 'Presupuesto Abierto',
     description: 'Descubrí de dónde vienen y en qué se gastan los recursos de la ciudad.',
@@ -38,9 +40,13 @@ const projects = [
             <img :src="project.image" alt="" :class="{ signs: project.path === '/presupuesto' }">
           </div>
           <div class="copy">
+            <span class="category">
+              <component :is="project.icon" :size="22" aria-hidden="true" />
+              {{ project.category }}
+            </span>
             <h2>{{ project.title }}</h2>
             <p>{{ project.description }}</p>
-            <span class="arrow"><ArrowUpRight :size="26" aria-hidden="true" /></span>
+            <span class="action">{{ project.action }} <ArrowRight :size="19" aria-hidden="true" /></span>
           </div>
         </NuxtLink>
       </nav>
@@ -49,39 +55,75 @@ const projects = [
 </template>
 
 <style scoped>
-.home { min-height: 100dvh; background: #faf8f2; color: #192e51; padding: 0 5% 5rem; }
-header, main { max-width: 1120px; margin: auto; }
-header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; border-bottom: 1px solid #192e5126; }
-header span { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; }
-main { padding-top: clamp(24px, 5vw, 64px); }
-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); }
-a { display: block; background: white; border-radius: 26px; overflow: hidden; box-shadow: 0 8px 26px #192e510c, 0 0 0 1px #192e5110; }
-.cover { aspect-ratio: 1.75; overflow: hidden; }
-.cover img { width: 100%; height: 100%; object-fit: cover; }
-/* El cartel ocupa el sector izquierdo del banner original. */
-.cover .signs { width: 161%; max-width: none; margin-left: -3%; object-position: center 30%; }
-.copy { position: relative; padding: 26px 30px 32px; }
-h2 { font-size: clamp(23px, 2.55vw, 34px); line-height: 1.2; font-weight: 700; letter-spacing: -.05em; padding-right: 52px; }
-p { margin-top: 10px; max-width: 39ch; font-size: 16px; line-height: 1.48; color: #495872; }
-.arrow { position: absolute; right: 26px; top: 24px; border-radius: 50%; background: #192e51; color: white; padding: 10px; }
-a:focus-visible { outline: 3px solid #116baf; outline-offset: 5px; }
+.home {
+  --bar: clamp(76px, 10svh, 100px);
+  --gutter: 4.5vw;
+  background: #0a1c36;
+  color: white;
+}
+header, header span, .category, .action { display: flex; align-items: center; }
+header { height: var(--bar); justify-content: space-between; padding-inline: var(--gutter); }
+header img { width: auto; height: 65%; filter: brightness(0) invert(1); }
+header span { gap: 8px; font-weight: 500; font-size: 14px; }
+header svg { color: #86d8ff; }
+nav { display: flex; min-height: calc(100svh - var(--bar)); }
+a {
+  --base: #072f4c;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 240px var(--gutter) clamp(44px, 8svh, 110px);
+  background: var(--base);
+  overflow: hidden;
+}
+a + a { --base: #101e3b; border-left: 1px solid #ffffff50; }
+.cover, a::after { position: absolute; inset: 0; z-index: -1; }
+.cover { height: 78%; overflow: hidden; }
+.cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.cover .signs { mask-image: linear-gradient(black 54%, transparent); height: auto; width: 162%; max-width: none; margin-left: -3%; }
+a::after {
+  content: '';
+  background: linear-gradient(180deg, #03385a22, #072a4833 28%, var(--base) 72%);
+}
+.category { gap: 10px; color: #a6e6ff; font-size: 12px; letter-spacing: .15em; text-transform: uppercase; font-weight: 600; }
+h2 { font-size: min(3.32vw, 82px); line-height: 1.08; letter-spacing: -.055em; font-weight: 700; margin: 16px 0; }
+p { max-width: 38ch; font-size: clamp(16px, 1.35vw, 21px); line-height: 1.5; color: #edf5ff; text-wrap: pretty; }
+.action {
+  margin-top: 32px;
+  width: fit-content;
+  border-radius: 40px;
+  padding: 14px 23px;
+  gap: 24px;
+  color: #102443;
+  font-size: 15px;
+  font-weight: 600;
+  background: white;
+}
+a:focus-visible { outline: 3px solid #83ddff; outline-offset: -5px; }
+a:is(:hover, :focus-visible) .action { background: #91deff; }
+@media (min-width: 901px) and (hover: hover) {
+  a:is(:hover, :focus-visible) { flex-grow: 1.25; }
+  .copy { width: 35vw; flex-shrink: 0; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  a, .arrow { transition: transform .22s ease; }
-  a:hover { transform: translateY(-5px); }
-  a:hover .arrow { transform: rotate(45deg); }
+  a { transition: flex-grow .5s cubic-bezier(.22,.7,.3,1); }
+  .action { transition: background .25s; }
 }
-@media (max-width: 960px) {
-  .copy { padding: 18px 20px 22px; }
-  .arrow { right: 16px; top: 14px; padding: 6px; }
-  p { font-size: 14px; }
-}
-@media (max-width: 740px) {
-  .home { padding-bottom: 28px; }
-  header { padding: 14px 0; }
-  header img { width: 82px; }
+@media (max-width: 900px) {
+  .home { --bar: 66px; --gutter: 6vw; }
   header span { font-size: 12px; }
-  nav { grid-template-columns: 1fr; max-width: 480px; margin: auto; }
-  a { border-radius: 18px; }
-  p { margin-top: 8px; }
+  nav { flex-direction: column; }
+  a { padding-block: 130px 26px; flex-basis: auto; }
+  a + a { border: none; border-top: 1px solid #ffffff50; }
+  .cover { height: 82%; }
+  a::after { background: linear-gradient(180deg, #072a481a, #08213b29 23%, #071f3bd9 56%, var(--base) 81%); }
+  .category { font-size: 10px; gap: 7px; }
+  .category svg { width: 18px; }
+  h2 { font-size: clamp(28px, 8.6vw, 46px); margin: 6px 0 8px; }
+  p { font-size: 14px; }
+  .action { margin-top: 16px; padding: 11px 18px; font-size: 13px; gap: 16px; }
 }
 </style>
